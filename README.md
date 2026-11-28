@@ -112,6 +112,70 @@ python3 repairlink_agent.py tools     # list Cotlet.dev tools
 python3 repairlink_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in RepairLink
+
+These are real jobs RepairLink users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in RepairLink account.
+
+### Quotes and parts lists
+
+#### Can ChatGPT or Claude get OEM part numbers, prices and stock from my dealers in RepairLink for tomorrow's jobs?
+
+Yes. RepairLink shows OEM part numbers, dealer prices and stock on its Parts List. With Cotlet, ChatGPT or Claude looks up each part for your vehicles and jobs in your signed-in RepairLink Shop account and gives you one list. Nothing is sent to a dealer until you say yes.
+
+Ask your agent: "For these vehicles and jobs, get the OEM part number, price and stock from my dealers in RepairLink and put it in one list."
+
+As an API endpoint: Yes. Do the lookup once with your agent in Cotlet and save it as an endpoint that takes a VIN and a part list. Call it from n8n, Make, Zapier or a script, for example when an advisor posts a VIN in Slack.
+
+#### Can AI upload a parts list from an estimate to RepairLink and send it to my preferred dealer in one go?
+
+Yes. RepairLink Shop lets you upload a parts list and submit an order. With Cotlet, your agent uploads the list from your estimate in your signed-in account, picks your preferred dealer and builds the order. It shows you the order first. Nothing is sent until you say yes.
+
+Ask your agent: "Upload this parts list from the estimate to RepairLink and send it to my preferred dealer. Show me the order before I send it."
+
+As an API endpoint: Yes. Save the order preparation as an endpoint in Cotlet that takes a parts list, and call it from n8n, Make or a script. The order still waits for your OK.
+
+#### Can AI compare the RepairLink OEM price with aftermarket prices from my other suppliers for a repair order?
+
+Partly. RepairLink only shows OEM prices from dealers. With Cotlet, your agent reads the OEM price for each part on the repair order, then looks up the same part in your other suppliers' sites, signed in in the same Cloud Browser, and flags where OEM is close.
+
+Ask your agent: "For the parts on this repair order, compare the RepairLink OEM price with the aftermarket price in my other suppliers and tell me where OEM is close."
+
+#### Which parts on my open RepairLink lists show an obsolete alert or say contact dealer?
+
+Yes. RepairLink marks obsolete parts with an alert on the Parts List. With Cotlet, ChatGPT or Claude goes through your open lists, collects every part with an obsolete alert or a contact-dealer note and gives you the dealer phone for each.
+
+Ask your agent: "Which parts on my open RepairLink lists show an obsolete alert or say contact dealer? List them with the dealer phone."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to get the list by email.
+
+### Sent orders and dealers
+
+#### Which of my sent RepairLink orders has the dealer not confirmed or cancelled, and can AI chase them?
+
+Yes. RepairLink lists your orders on the Sent Orders screen with the dealer's status. With Cotlet, ChatGPT or Claude reads that screen in your signed-in account, lists orders with no confirmation or with a cancel and drafts a message for each dealer. Nothing is sent until you say yes.
+
+Ask your agent: "Which of my sent RepairLink orders are not confirmed by the dealer yet or were cancelled? Draft a message to each dealer."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to get the list of orders to chase by email.
+
+### Payments and order history
+
+#### Can AI list this month's RepairLink payment transactions and surcharges with the repair order for each?
+
+Yes. RepairLink's Transaction History grid lists the charges to your payment method. With Cotlet, ChatGPT or Claude reads that grid in your signed-in account and gives you the month's payments and surcharges with the repair order for each. It only reads and never pays.
+
+Ask your agent: "List this month's RepairLink payment transactions and surcharges, and the repair order for each."
+
+As an API endpoint: Yes. Save the monthly list as an endpoint in Cotlet and call it on the first of each month from n8n, Make or a script to send it to your bookkeeper.
+
+#### How do I get my RepairLink order history into a spreadsheet with dealer, part number, price and status?
+
+Yes. RepairLink shows sent orders as a grid on screen and its help pages describe no export. With Cotlet, your agent reads the grid in your signed-in account for the dates you give and fills a Google Sheet or a CSV with dealer, part number, price and status.
+
+Ask your agent: "Put all RepairLink orders from the last 3 months in a sheet with dealer, part number, price and status."
+
+As an API endpoint: Yes. Save the read as an endpoint in Cotlet that takes a date range, and call it monthly from n8n, Make or Zapier to add the rows to Google Sheets.
+
 ## Questions from RepairLink users
 
 **Does RepairLink have an API?**
